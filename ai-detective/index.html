@@ -41,7 +41,7 @@ const stages = [
   {scene:'現在換你擬指令。想想對象、要提醒的事，以及哪些資料還不知道。',prompt:'在下面打字：你要請 AI 怎麼重做海報？',placeholder:'請幫我……'}
  ]},
  {title:'查證班群急訊',items:[
-  {scene:'你準備把海報傳到班級群組。這時同學傳來「接力賽提早半小時」，但截圖沒有發布者和日期。',prompt:'你要把「接力賽提早半小時」加進海報嗎？',options:['立刻加進海報，再傳到班級群組','先不加，查清楚消息再決定','請 AI 猜時間，再加進海報'],consequences:['同學看見海報上的新時間，開始改變集合計畫，但這則消息還沒有查證。','海報暫時不加這項消息。你接著找到學校公布的賽程。','AI 沒有看到最新公告，猜測無法確認比賽時間。']},
+  {scene:'你準備把海報傳到班級群組。這時同學傳來「接力賽提早半小時」，但沒有說明消息來源。',prompt:'你要把「接力賽提早半小時」加進海報嗎？',options:['立刻加進海報，再傳到班級群組','先不加，查清楚消息再決定','請 AI 猜時間，再加進海報'],consequences:['同學看見海報上的新時間，開始改變集合計畫，但這則消息還沒有查證。','海報暫時不加這項消息。你接著找到學校公布的賽程。','AI 沒有看到最新公告，猜測無法確認比賽時間。']},
   {scene:'學校網站公告｜11 月 19 日 15:30。接力預定 10:30。今天是 11 月 20 日，還沒找到今天的更新。',prompt:'看完公告，你會把「接力賽提早半小時」加進海報嗎？寫下理由，並說明接下來會問誰。',placeholder:'我會／不會加進海報，因為……。我會再問……'}
  ]},
  {title:'我的照片怎麼變成梗圖？', items:[
@@ -96,7 +96,7 @@ function storyArt(key,index,task,frame){
       note('AI 做的第一版海報',poster(true),'device')
     : note('老師的便條','<ul><li>提醒對象：六年級同學</li><li>要帶水壺、穿運動鞋</li><li>集合時間還沒公布</li></ul>','paper'),
   ()=> index===0
-    ? note('班級群組',chat('同學　11 月 20 日 08:10','接力賽提早半小時！')+'<div class="screenshot-note"><b>轉傳截圖</b><p>接力賽提早半小時</p><small>畫面上看不到發布者和日期</small></div>','device')
+    ? note('班級群組',chat('同學　11 月 20 日 08:10','接力賽提早半小時！'),'device')
     : note('校方公告欄','<div class="screenshot-note"><b>運動會賽程</b><p>發布日期：11 月 19 日 15:30<br>接力賽預定：10:30</p></div><p>今天是 11 月 20 日，目前沒有找到今天的更新。</p>','paper'),
   ()=> index===0
     ? note('班級群組','<div class="collage" aria-label="虛構合成圖。有人把同學的臉放到穿亮色披風的角色身上。" role="img"><span class="collage-face">• •<br>⌣</span><span class="collage-cape"></span><span class="collage-caption">合成圖情境示意</span></div>'+chat('班上同學','超好笑，快傳給隔壁班！'),'device')
@@ -283,7 +283,7 @@ function showReview(){
  add('回到目前進度',resume,false);
 }
 function discussionPause(){
- draw(4,'<h2>先停下來，一起討論</h2><p class="story-intro">班群查證任務完成了。請和搭檔討論，再由老師帶全班分享。</p><div class="scene"><strong>你的決定</strong><p id="discussion-answer"></p></div><div class="resource"><strong>討論看看</strong><ol><li>你會把接力賽提早的消息加進海報嗎？為什麼？</li><li>班群截圖和學校公告，哪些地方讓你想再確認？</li><li>如果要確認今天的賽程，你會問誰或查哪裡？</li></ol></div><p>等老師說可以繼續後，再按下面的按鈕。</p><button id="continue-discussion">討論結束，繼續闖關</button><p id="discussion-error" role="alert"></p>');
+ draw(4,'<h2>先停下來，一起討論</h2><p class="story-intro">班群查證任務完成了。請和搭檔討論，再由老師帶全班分享。</p><div class="scene"><strong>你的決定</strong><p id="discussion-answer"></p></div><div class="resource"><strong>討論看看</strong><ol><li>你會把接力賽提早的消息加進海報嗎？為什麼？</li><li>同學的訊息和學校公告，哪些地方讓你想再確認？</li><li>如果要確認今天的賽程，你會問誰或查哪裡？</li></ol></div><p>等老師說可以繼續後，再按下面的按鈕。</p><button id="continue-discussion">討論結束，繼續闖關</button><p id="discussion-error" role="alert"></p>');
  const answer=record.items[stageOffset(2)+stages[2].items.length-1]?.attempts.at(-1)?.answer || '';
  document.querySelector('#discussion-answer').textContent=answer;
  document.querySelector('#continue-discussion').onclick=()=>{
@@ -307,7 +307,7 @@ function next(){
  const afterDiscussion=stages.slice(0,3).reduce((sum,stage)=>sum+stage.items.length,0);
  if(extension===null && position===afterDiscussion && !record.discussionDone && !record.items[position]){discussionPause();return;}
  if(position===base+count){
-  draw(7,'<h2>'+ (extension===null?'主線任務完成':'延伸任務完成') +'</h2><p>你的作答已儲存'+(endpoint?'到老師的試算表':'於這個瀏覽器')+'。</p><section class="scene"><h3>全班回顧｜5 分鐘</h3><p><strong>理由 A</strong>　看到班群說接力提早，我原本想把消息加進海報。</p><p><strong>理由 B</strong>　班群截圖沒有日期，校方公告又是昨天的。我想先問老師今天有沒有更新，再決定是否加進海報。</p><p>哪一條線索會讓你改變決定？如果同學的照片正在被轉傳，或家人收到催繳影片，你會找誰幫忙？</p></section><p><button data-extension="0">延伸：一起做加油標語</button> <button data-extension="1" '+(record.items[17]?.complete?'':'disabled')+'>延伸：用 AI 幫自己學習'+(record.items[17]?.complete?'':'（待解鎖）')+'</button></p><button class="secondary">返回入口</button>');
+  draw(7,'<h2>'+ (extension===null?'主線任務完成':'延伸任務完成') +'</h2><p>你的作答已儲存'+(endpoint?'到老師的試算表':'於這個瀏覽器')+'。</p><section class="scene"><h3>全班回顧｜5 分鐘</h3><p><strong>理由 A</strong>　看到班群說接力提早，我原本想把消息加進海報。</p><p><strong>理由 B</strong>　同學沒有說明消息來源，校方公告又是昨天的。我想先問老師今天有沒有更新，再決定是否加進海報。</p><p>哪一條線索會讓你改變決定？如果同學的照片正在被轉傳，或家人收到催繳影片，你會找誰幫忙？</p></section><p><button data-extension="0">延伸：一起做加油標語</button> <button data-extension="1" '+(record.items[17]?.complete?'':'disabled')+'>延伸：用 AI 幫自己學習'+(record.items[17]?.complete?'':'（待解鎖）')+'</button></p><button class="secondary">返回入口</button>');
   screen.querySelectorAll('[data-extension]').forEach(button=>{
    const choice=Number(button.dataset.extension);
    if(record.items[17+choice*3]?.complete)button.textContent+='（已完成）';
