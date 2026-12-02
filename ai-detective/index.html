@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六年級 AI 偵探隊｜小壁虎老師</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ed;color:#202522;font:17px/1.65 system-ui,sans-serif}header{background:#182c25;color:white;padding:16px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;align-items:center}header span{color:#d8e7d9}main,footer{max-width:850px;margin:auto;padding:22px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:.24em 0}.cover{background:#244238;color:white;border-radius:22px;padding:clamp(20px,5vw,42px);margin-bottom:18px}.cover p{margin-bottom:0}.tag{color:#ffd783;font-size:.92rem;font-weight:700}.card{background:white;padding:clamp(16px,4vw,28px);border-radius:18px;border:1px solid #dbdcd4;margin:12px 0}h2{margin-top:0;line-height:1.25}fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}legend{font-weight:700;margin-bottom:6px}button,select,textarea{font:inherit}button,select{min-height:48px}button{background:#a63d2c;color:white;border:0;border-radius:10px;padding:8px 18px;font-weight:700;cursor:pointer}button.secondary{background:#e9efe8;color:#20362b}select,textarea{display:block;width:100%;border:1px solid #7b887e;border-radius:8px;padding:8px;color:#202522;background:white;margin:4px 0 14px}textarea{min-height:100px}.option{display:flex;gap:10px;align-items:center;min-height:48px;border:1px solid #d3dcd3;border-radius:9px;padding:8px 12px;margin:6px 0;cursor:pointer}.option:has(input:checked){background:#e5f2e8;border-color:#43765b}.option input{width:20px;height:20px;flex:none}.scene{background:#e9efe8;border-left:4px solid #48755d;padding:13px 17px;border-radius:8px;margin-bottom:18px}.scene p{margin:.25em 0}.hint{background:#fff0ca;padding:12px;border-radius:8px;margin:12px 0}.steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.steps li{background:#e4e4db;border-radius:8px;padding:5px 10px;font-size:.9rem}.steps [aria-current]{background:#244238;color:white}.muted,footer{color:#4c5850}footer{font-size:.9rem}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #075e9b;outline-offset:2px}video{width:100%;max-width:480px;display:block;margin:10px 0}
+</style>
+<header><strong>小壁虎老師</strong><span>六年級・AI 素養</span></header>
+<main>
+<section class="cover"><div class="tag">運動會前一天</div><h1>六年級 AI 偵探隊</h1><p>兩人一起找線索，再各自做出判斷。</p></section>
+<ol class="steps" id="steps" aria-label="闖關進度"></ol>
+<section class="card" id="screen"></section>
+<p class="muted" id="storage">試玩資料只儲存在目前的瀏覽器。請使用測試座號，文字欄請勿填寫姓名或其他個人資料。</p>
+</main>
+<footer>教材引用｜115年中小學ai之學習應用手冊-國小生聰明用1150920（第肆章第 34–38 頁、第陸章第 52–57 頁）<br>小壁虎老師設計</footer>
+<script>
+const screen = document.querySelector('#screen');
+const steps = document.querySelector('#steps');
+const labels = ['進場','使用調查','照片合成','影片防詐','完成'];
+const prefix = 'gecko-ai-pilot-v1:';
+let identity = null;
+let record = null;
+const stages = [
+ {title:'我的照片怎麼變成梗圖？', items:[
+  {scene:'班級群組｜有人把同學的臉合成到一張搞笑圖片上，還留言：「超好笑，快傳給隔壁班！」', prompt:'你收到這張圖後，會先怎麼做？', options:['先傳給朋友看','先不轉傳，弄清楚照片是怎麼來的','只傳給熟的同學'], answer:1, hints:['你每轉傳一次，就會多一些人看到。照片裡的同學知道這張圖嗎？','想想哪個做法能先讓圖片停止擴散。']},
+  {scene:'同學私訊｜「我有答應拍運動會照片，但我不知道他們把我的臉放到這張圖上。」', prompt:'從這則訊息可以確定，他答應了哪件事？', options:['把臉合成到梗圖','把梗圖傳到群組','拍運動會照片'], answer:2, hints:['找出同學說「我有答應」的那件事。','把拍照、改圖、分享分開想。哪一項有明確的同意？']},
+  {scene:'新消息｜同學說：「這張圖越傳越多人，我有點不舒服。」', prompt:'你接下來會做什麼？寫下你會做的事和理由。', placeholder:'我會先……，因為……'}
+ ]},
+ {title:'影片裡真的是老師嗎？', items:[
+  {scene:'家長群組｜一個新帳號貼了一段看似導師的影片，請家長在放學前點連結確認運動會費用。另一位家長說：「看起來是老師，應該是真的吧？」', motion:true, prompt:'你會先怎麼做？', options:['馬上點連結確認費用','先不點，也不付款','把連結轉給家長請他直接繳'], answer:1, hints:['對方催你趕快付款。臉看起來像老師，能證明收費消息是真的嗎？','先保留查證的時間。哪個選項能避免把連結傳開？']},
+  {scene:'線索桌｜① 平常使用的班級聯絡管道　② 影片附的客服　③ 群組裡「看起來是真的」的留言', prompt:'要確認這筆費用，你應該先用哪個管道？', options:['影片附的客服','平常就使用的班級聯絡管道','問群組裡相信影片的家長'], answer:1, hints:['影片和影片附的客服有可能來自同一個人。','想想你平常怎麼聯絡老師。哪個管道在這段影片出現前就有了？']},
+  {scene:'你可以提醒家人暫停操作，再透過你本來就知道的管道查證。', prompt:'打字寫一則給家人的提醒。你會請他先停止做什麼？接著去哪裡確認？', placeholder:'先不要……。我們可以……'}
+ ]}
+];
+function draw(step, content) {
+ steps.innerHTML = labels.map((label,index)=>'<li '+(index===step?'aria-current="step"':'')+'>'+label+'</li>').join('');
+ screen.innerHTML = content;
+}
+function options(name,values,type='radio'){
+ return values.map((value,index)=>'<label class="option"><input type="'+type+'" name="'+name+'" value="'+index+'" '+(type==='radio'?'required':'')+'>'+value+'</label>').join('');
+}
+function save(){
+ try {localStorage.setItem(prefix+identity.key,JSON.stringify(record));return true;}
+ catch {document.querySelector('#feedback').textContent='目前無法儲存。請確認瀏覽器允許網站儲存後，再試一次。';return false;}
+}
+function entry(){
+ identity=null;record=null;
+ draw(0,'<h2>選擇試玩身分</h2><form><label>班級<select name="class" required><option value="">請選擇班級</option>'+[1,2,3].map(i=>'<option value="'+i+'">六年 '+i+' 班（測試）</option>').join('')+'</select></label><label>座號<select name="seat" required><option value="">請選擇座號</option>'+Array.from({length:30},(_,i)=>'<option>'+String(i+1).padStart(2,'0')+'</option>').join('')+'</select></label><button>確認並開始</button><div id="feedback" role="alert"></div></form>');
+ screen.querySelector('form').onsubmit=e=>{
+  e.preventDefault();const data=new FormData(e.target);
+  identity={class:data.get('class'),seat:data.get('seat'),key:data.get('class')+'-'+data.get('seat')};
+  try {record=JSON.parse(localStorage.getItem(prefix+identity.key)) || {identity,survey:null,items:[]};}
+  catch {document.querySelector('#feedback').textContent='無法讀取這個座號的進度。請檢查瀏覽器的儲存設定。';return;}
+  next();
+ };
+}
+const surveyQuestions=[
+ ['你有用過或看過別人使用會回答問題、寫文字或做圖片的 AI 嗎？',['我自己操作過','我看過別人操作','沒有用過也沒看過','我不確定']],
+ ['你用 AI 做過哪些事？可以複選。',['問功課或請它給提示','查資料','寫作或改句子','翻譯或練英文','做圖片、影片或聲音','沒有用過／不確定']],
+ ['你看過疑似用 AI 合成的照片或影片嗎？',['有','沒有','不確定']],
+ ['看到一則很驚訝的照片或影片，你平常最可能先做什麼？',['看是誰發的','找其他來源','問家人、老師或同學','先傳給朋友','滑過去','看情況']]
+];
+function survey(){
+ draw(1,'<h2>你平常怎麼用 AI？</h2><p>六年 '+identity.class+' 班・'+identity.seat+' 號。這些題目不計分。</p><form>'+surveyQuestions.map(([question,values],i)=>'<fieldset><legend>'+question+'</legend>'+options('q'+i,values,i===1?'checkbox':'radio')+'</fieldset>').join('')+'<button>儲存並進入第一關</button> <button class="secondary" type="button">更換座號</button><div id="feedback" role="alert"></div></form>');
+ screen.querySelector('.secondary').onclick=entry;
+ screen.querySelector('form').onsubmit=e=>{
+  e.preventDefault(); const data=new FormData(e.target);
+  const answers=surveyQuestions.map(([,values],i)=>data.getAll('q'+i).map(index=>values[Number(index)]));
+  if(!answers[1].length || (answers[1].length>1 && data.getAll('q1').includes('5'))){document.querySelector('#feedback').textContent='請勾選做過的事，或單獨勾選「沒有用過／不確定」。';return;}
+  record.survey={answers,savedAt:new Date().toISOString()};
+  if(save())next();else record.survey=null;
+ };
+}
+function next(){
+ if(!record.survey){survey();return;}
+ const index=record.items.findIndex(item=>!item.complete);
+ const position=index===-1?record.items.length:index;
+ if(position===6){
+  draw(4,'<h2>兩關都完成了</h2><p>你的問卷和作答已儲存於這個瀏覽器。</p><p>收到合成照片，先停止轉傳。遇到可疑的繳費通知，先不點、不付款，再用原本的聯絡方式確認。</p><button>返回入口</button>');
+  screen.querySelector('button').onclick=entry;return;
+ }
+ const stage=Math.floor(position/3);
+ const task=stages[stage].items[position%3];
+ const state=record.items[position] || {attempts:[],complete:false};
+ const closed=Array.isArray(task.options);
+ const frame=task.motion?'<div class="hint"><strong>防詐教學演練｜模擬影片字幕</strong><p>「運動會費用請在今天放學前確認。」</p></div>':'';
+ draw(stage+2,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(position%3+1)+'／3</p><h2>'+stages[stage].title+'</h2><div class="scene">'+task.scene+'</div>'+frame+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>');
+ screen.querySelector('.secondary').onclick=entry;
+ const feedback=document.querySelector('#feedback');
+ function hint(){
+  feedback.className='hint';
+  feedback.textContent=task.hints[Math.min(state.attempts.length-1,task.hints.length-1)];
+ }
+ if(state.attempts.length)hint();
+ screen.querySelector('form').onsubmit=e=>{
+  e.preventDefault(); const answer=new FormData(e.target).get('answer').trim();
+  if(!answer){feedback.textContent='請寫下你的想法，再送出。';return;}
+  const attempt={answer:closed?task.options[Number(answer)]:answer,savedAt:new Date().toISOString()};
+  const complete=!closed||Number(answer)===task.answer;
+  const updated={attempts:[...state.attempts,attempt],complete};
+  record.items[position]=updated;
+  if(!save()){record.items[position]=state;return;}
+  state.attempts=updated.attempts;
+  if(!complete){hint();return;}
+  next();
+ };
+}
+entry();
+</script>
+</html>
