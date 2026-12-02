@@ -82,8 +82,9 @@ function note(title,body,style=''){
 function chat(who,message,type=''){
  return '<p class="story-message '+type+'"><strong>'+who+'</strong><br>'+message+'</p>';
 }
-function poster(showMistake){
- return '<div class="sports-poster" role="group" aria-label="運動會海報"><span class="poster-kicker">六年級｜裝備提醒</span><strong class="poster-title">運動會<span>準備好了嗎？</span></strong><div class="poster-reminders"><div class="poster-item"><span class="poster-icon bottle" aria-hidden="true"></span>帶水壺</div><div class="poster-item"><span class="poster-icon shoe" aria-hidden="true"></span>穿運動鞋</div></div><p class="poster-time">'+(showMistake?'早上七點在操場集合':'')+'</p></div>';
+function escapeText(value){return String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function poster(showMistake, values=null){
+ return '<div class="sports-poster" role="group" aria-label="運動會海報"><span class="poster-kicker">六年級｜裝備提醒</span><strong class="poster-title">'+escapeText(values?.title || '運動會')+'<span>準備好了嗎？</span></strong><div class="poster-reminders"><div class="poster-item"><span class="poster-icon bottle" aria-hidden="true"></span>'+escapeText(values?.first || '帶水壺')+'</div><div class="poster-item"><span class="poster-icon shoe" aria-hidden="true"></span>'+escapeText(values?.second || '穿運動鞋')+'</div></div><p class="poster-time">'+(showMistake?'早上七點在操場集合':'')+'</p></div>';
 }
 function storyArt(key,index,task,frame){
  const fallback=() => note('目前看到的訊息','<p>'+task.scene+'</p>');
@@ -229,7 +230,8 @@ function survey(){
  };
 }
 function showPosterReview(readOnly=false){
- draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><p class="resource"><span class="verdict incorrect">錯誤</span> <del>早上七點在操場集合</del>。老師還沒公布集合時間。</p><div class="story-board poster-review">'+note('<span class="verdict correct">正確版</span>',poster(false),'device')+'</div><p class="muted">這張是參考海報。</p><button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
+ draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><p class="resource"><span class="verdict incorrect">錯誤</span> <del>早上七點在操場集合</del>。老師還沒公布集合時間。</p><div class="story-board poster-review">'+note('<span class="verdict correct">你的海報</span>',poster(false,record.posterValues),'device')+'</div><p class="muted">這張海報依你填寫的內容排版。請檢查是否符合老師的便條。</p><button type="button" id="edit-poster" class="secondary">修改海報內容</button> <button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
+ document.querySelector('#edit-poster').onclick=()=>{ record.items[stageOffset(1)+1].complete=false;record.posterReviewed=false;review=null;next(); };
  document.querySelector('#advance-poster').onclick=()=>{
   if(readOnly){resume();return;}
   record.posterReviewed=true;
@@ -293,13 +295,14 @@ function next(){
  const material=storyKey===1 && index===0?'<details class="resource"><summary>回顧上一關：推薦和生成</summary><strong>快報已取得的素材</strong>　接力加油詞<br><strong>推薦</strong>　從已經有的內容中挑一些給你看，例如首頁挑出接力影片。<br><strong>生成</strong>　依照你的要求做出新內容，例如 AI 寫出一句加油詞。</details>':'';
  const writingToAI=storyKey===1 && index===1;
  const intro=writingToAI?'這張海報還不能印。你要請 AI 再做一張，把老師便條上的兩項提醒放進去。':setting.intro;
- const writingHelp=writingToAI?'<p id="writing-help">可以照這個句型寫，把空格換成便條上的內容。</p><p class="resource">請做一張貼在教室門口的運動會海報。標題寫「＿＿」。海報只放「＿＿」和「＿＿」，不要加上集合時間。</p>':'';
+ const writingHelp=false?'<p id="writing-help">可以照這個句型寫，把空格換成便條上的內容。</p><p class="resource">請做一張貼在教室門口的運動會海報。標題寫「＿＿」。海報只放「＿＿」和「＿＿」，不要加上集合時間。</p>':'';
  const direction=storyKey===1 && index===0?'<p class="resource"><strong>'+'對照便條和海報，找出老師沒說過的那一項。'+'</strong></p>':'';
- draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(index+1)+'／'+current.items.length+'</p><h2>'+current.title+'</h2><p class="story-intro">'+intro+'</p>'+direction+response+storyArt(storyKey,index,task,frame)+'<form><fieldset><legend>'+task.prompt+'</legend>'+writingHelp+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" '+(writingToAI?'aria-describedby="writing-help" ':'')+'required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':writingToAI?'送出我的海報指令':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>'+material);
+ draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(index+1)+'／'+current.items.length+'</p><h2>'+current.title+'</h2><p class="story-intro">'+intro+'</p>'+direction+response+storyArt(storyKey,index,task,frame)+'<form><fieldset><legend>'+task.prompt+'</legend>'+writingHelp+(writingToAI?'<label>海報標題<input name="title" maxlength="20" required></label><label>第一項提醒<input name="first" maxlength="20" required></label><label>第二項提醒<input name="second" maxlength="20" required></label><p>請依照老師的便條填寫。</p>':closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" '+(writingToAI?'aria-describedby="writing-help" ':'')+'required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':writingToAI?'送出我的海報指令':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>'+material);
  screen.querySelector('.secondary').onclick=entry;
  screen.querySelectorAll('.relay-preview').forEach(drawRelayPhoto);
  const field=screen.querySelector('textarea');
  if(field){field.dataset.draft=String(position);field.value=drafts.get(String(position)) || '';}
+ if(writingToAI && record.posterValues){for(const key of ['title','first','second'])screen.querySelector('[name='+key+']').value=record.posterValues[key] || '';}
  const previousStage=extension===null?stage-1:stages.length-1;
  if(index>0 || previousStage>=0){
   const back=document.createElement('button');
@@ -324,11 +327,15 @@ function next(){
   feedback.className='hint';
   feedback.textContent=(storyKey===1?'答錯了。':'')+task.hints[Math.min(state.attempts.length-1,task.hints.length-1)];
  }
- if(state.attempts.length)hint();
+ if(state.attempts.length && task.hints && !state.complete && !writingToAI)hint();
  screen.querySelector('form').onsubmit=async e=>{
   e.preventDefault();
   if(clip && e.target.querySelector('button').disabled)return;
-  const answer=new FormData(e.target).get('answer').trim();
+  const formData=new FormData(e.target);
+  const posterValues=writingToAI?Object.fromEntries(['title','first','second'].map(key=>[key,formData.get(key).trim()])):null;
+  const answer=writingToAI?Object.values(posterValues).join('／'):formData.get('answer').trim();
+  if(writingToAI && Object.values(posterValues).some(value=>!value)){feedback.textContent='請填寫三個欄位。';return;}
+  if(writingToAI)record.posterValues=posterValues;
   if(!answer){feedback.textContent='請寫下你的想法，再送出。';return;}
   const attempt={answer:closed?task.options[Number(answer)]:answer,savedAt:new Date().toISOString()};
   if(closed)attempt.choice=Number(answer);
