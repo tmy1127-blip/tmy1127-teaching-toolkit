@@ -284,23 +284,28 @@ function showReview(){
  add('回到目前進度',resume,false);
 }
 function discussionPause(){
- draw(4,'<h2>先停下來，一起討論</h2><p class="story-intro">班群查證任務完成了。請和搭檔討論，再由老師帶全班分享。</p><div class="scene"><strong>你的決定</strong><p id="discussion-answer"></p></div><div class="resource"><strong>討論看看</strong><ol><li>你會把接力賽提早的消息加進海報嗎？為什麼？</li><li>同學的訊息和學校公告，哪些地方讓你想再確認？</li><li>如果要確認今天的賽程，你會問誰或查哪裡？</li></ol></div><form id="discussion-form"><label for="learning-note"><strong>我學到什麼？</strong></label><textarea id="learning-note" name="learning" maxlength="300" required placeholder="這次討論讓我學到……"></textarea><p>等老師說可以繼續後，再按下面的按鈕。</p><button id="continue-discussion">儲存想法，繼續闖關</button><p id="feedback" role="alert"></p></form>');
+ draw(4,'<h2>先停下來，一起討論</h2><p class="story-intro">班群查證任務完成了。請和搭檔討論，再由老師帶全班分享。</p><div class="scene"><strong>你的決定</strong><p id="discussion-answer"></p></div><div class="resource"><strong>討論看看</strong><ol><li>你會把接力賽提早的消息加進海報嗎？為什麼？</li><li>同學的訊息和學校公告，哪些地方讓你想再確認？</li><li>如果要確認今天的賽程，你會問誰或查哪裡？</li></ol></div><form id="discussion-form"><label for="learning-note"><strong>我學到什麼？</strong></label><textarea id="learning-note" name="learning" maxlength="300" required placeholder="這次討論讓我學到……"></textarea><p>等老師說可以繼續後，再按下面的按鈕。</p><button type="submit" id="save-discussion">儲存想法</button> <button type="button" class="secondary" id="continue-discussion">繼續闖關</button><p id="feedback" role="status"></p></form>');
  const answer=record.items[stageOffset(2)+stages[2].items.length-1]?.attempts.at(-1)?.answer || '';
  document.querySelector('#discussion-answer').textContent=answer;
  const field=document.querySelector('#learning-note');
  field.value=drafts.get('discussion') ?? record.discussionLearning ?? '';
- field.addEventListener('input',()=>drafts.set('discussion',field.value));
+ field.addEventListener('input',()=>{drafts.set('discussion',field.value);document.querySelector('#feedback').textContent='內容已變更，請按「儲存想法」。';});
+ document.querySelector('#continue-discussion').onclick=()=>{
+  if(!record.discussionLearning || field.value.trim()!==record.discussionLearning){document.querySelector('#feedback').textContent='請先儲存目前的想法。';return;}
+  record.discussionDone=true;
+  try{localStorage.setItem(prefix+identity.key,JSON.stringify(record));}catch{record.discussionDone=false;document.querySelector('#feedback').textContent='無法儲存進度，請再試一次。';return;}
+  next();
+ };
  document.querySelector('#discussion-form').onsubmit=async e=>{
   e.preventDefault();
   const learning=field.value.trim();
   if(!learning){document.querySelector('#feedback').textContent='請先寫下你的想法。';return;}
   const previous=record.discussionLearning;
   record.discussionLearning=learning;
-  record.discussionDone=true;
   const payload={kind:'task',position:21,title:'查證討論',prompt:'我學到什麼？',attempts:[learning],hints:[],complete:true};
-  if(!await save(payload,e.target)){record.discussionLearning=previous;record.discussionDone=false;return;}
+  if(!await save(payload,e.target)){record.discussionLearning=previous;return;}
   drafts.delete('discussion');
-  next();
+  document.querySelector('#feedback').textContent='想法已儲存。討論結束後，請按「繼續闖關」。';
  };
 }
 function next(){
