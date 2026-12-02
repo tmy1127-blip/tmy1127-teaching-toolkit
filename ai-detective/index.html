@@ -4,6 +4,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f3ed;color:#202522;font:17px/1.65 system-ui,sans-serif}header{background:#182c25;color:white;padding:16px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;align-items:center}header span{color:#d8e7d9}main,footer{max-width:850px;margin:auto;padding:22px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:.24em 0}.cover{background:#244238;color:white;border-radius:22px;padding:clamp(20px,5vw,42px);margin-bottom:18px}.cover p{margin-bottom:0}.tag{color:#ffd783;font-size:.92rem;font-weight:700}.card{background:white;padding:clamp(16px,4vw,28px);border-radius:18px;border:1px solid #dbdcd4;margin:12px 0}h2{margin-top:0;line-height:1.25}fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}legend{font-weight:700;margin-bottom:6px}button,select,textarea{font:inherit}button,select,.class-code{min-height:48px}button{background:#a63d2c;color:white;border:0;border-radius:10px;padding:8px 18px;font-weight:700;cursor:pointer}button.secondary{background:#e9efe8;color:#20362b}button:disabled{background:#dedfd9;color:#565d57;cursor:default}select,textarea,.class-code{font:inherit;display:block;width:100%;border:1px solid #7b887e;border-radius:8px;padding:8px;color:#202522;background:white;margin:4px 0 14px}textarea{min-height:100px}.option{display:flex;gap:10px;align-items:center;min-height:48px;border:1px solid #d3dcd3;border-radius:9px;padding:8px 12px;margin:6px 0;cursor:pointer}.option:has(input:checked){background:#e5f2e8;border-color:#43765b}.option input{width:20px;height:20px;flex:none}.scene{background:#e9efe8;border-left:4px solid #48755d;padding:13px 17px;border-radius:8px;margin-bottom:18px}.scene p{margin:.25em 0}.hint{background:#fff0ca;padding:12px;border-radius:8px;margin:12px 0}.steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.steps li{background:#e4e4db;border-radius:8px;padding:5px 10px;font-size:.9rem}.steps [aria-current]{background:#244238;color:white}.muted,footer{color:#4c5850}footer{font-size:.9rem}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #075e9b;outline-offset:2px}video{width:100%;max-width:480px;display:block;margin:10px 0}
 .photo{margin:8px 0}.photo canvas{width:100%;max-width:520px;height:auto;border-radius:10px;display:block}.photo figcaption{font-size:.85rem}.clip{background:#182c25;color:#fff;border-radius:12px;padding:16px;margin-bottom:16px}.clip p{min-height:56px}.resource{background:#e9efe8;padding:10px;border-radius:8px}.scene h3{margin:0 0 6px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.example{min-width:0;border:1px solid #cdd8d0;background:#f1f5f1;border-radius:12px;padding:12px}.example h3{font-size:1.06rem;margin:0 0 8px;display:flex;gap:8px;align-items:center}.example h3 span{background:#244238;color:white;border-radius:6px;padding:0 9px}.example-note{margin:0 0 8px;font-size:.93rem}.video-feed{display:grid;grid-template-columns:1fr 1fr;gap:8px}.video-feed article{min-width:0;background:#fff;border-radius:8px;padding:5px}.video-feed strong,.video-feed small,.chat small{display:block;line-height:1.45}.video-feed strong{font-size:.9rem}.video-feed small,.chat small{color:#4c5850}.thumbnail{position:relative}.thumbnail canvas{display:block;width:100%;height:auto;border-radius:5px}.thumbnail span{position:absolute;inset:auto auto 4px 4px;background:#192720;color:white;border-radius:5px;font-size:.7rem;padding:1px 5px}.chat{margin:8px 0;padding:8px 10px;border-radius:10px}.mine{margin-left:16px;background:#dce9f4}.ai{margin-right:16px;background:#fff;border:1px solid #d5dfd7}@media(max-width:620px){.compare{grid-template-columns:1fr}}
+
+.story-intro{margin:-4px 0 16px;color:#34453d}.story-board{margin:0 0 20px;padding:clamp(12px,3vw,22px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));align-items:start;gap:12px;border:1px solid #b6c8bc;border-radius:14px;background:repeating-linear-gradient(0deg,#dbe7dd 0 22px,#d5e2d8 22px 23px)}.story-board.theme-1,.story-board.theme-5,.story-board.theme-6{background:repeating-linear-gradient(0deg,#efe2cf 0 17px,#eadac2 17px 18px);border-color:#d5c4ae}.story-board.theme-2,.story-board.theme-4{background:#e1eaf1;border-color:#b5c9d5}.story-board .compare{grid-column:1/-1;margin:0}.story-note{min-width:0;background:#fff;color:#222f27;border:1px solid #aebfb2;border-radius:12px;padding:12px 14px}.story-note h3{margin:0 0 8px;font-size:1rem}.story-note p{margin:6px 0}.story-note ul{margin:6px 0;padding-left:24px}.story-note.paper{background:#fffdf1;border-color:#d6c59f;border-top:5px solid #d9af60}.story-note.device{border-top:5px solid #344e43}.story-message{background:#eaf2e9;border-radius:4px 12px 12px;padding:8px 12px}.story-message.private{background:#e9eff9}.story-message strong{font-size:.82rem;color:#44564c}.story-note .clip{margin:8px 0}.screenshot-note{background:#f3f3ed;border:1px solid #d3d5cb;border-radius:7px;padding:8px 10px}.screenshot-note small{color:#4b574e}.poster-line{font-size:1.2rem;font-weight:700}.collage{height:140px;position:relative;isolation:isolate;overflow:hidden;border-radius:8px;background:linear-gradient(125deg,#d8e8f0,#f6ddb3)}.collage-face{position:absolute;z-index:2;top:13px;left:calc(50% - 25px);width:50px;height:54px;border:3px dashed #864848;border-radius:50%;text-align:center;background:#ffe9c6;color:#382c2b;font:bold 14px/18px system-ui;padding-top:6px}.collage-cape{position:absolute;z-index:1;top:52px;left:calc(50% - 51px);width:102px;height:76px;background:#a2445c;clip-path:polygon(32% 0,68% 0,100% 100%,0 100%)}.collage-caption{position:absolute;z-index:3;bottom:4px;left:6px;padding:2px 5px;background:#fff;color:#292b26;border-radius:3px;font-size:.78rem}
 </style>
 <header><strong>小壁虎老師</strong><span>六年級・AI 素養</span></header>
 <main>
@@ -60,6 +62,52 @@ const extensions = [
   {scene:'從一個場景細節開始。',prompt:'寫下你自己的作文開頭。',placeholder:'當時我看到／聽到……'}
  ]}
 ];
+
+const settings = [
+ {place:'快報編輯室', intro:'運動會快報缺了一句加油詞。你和搭檔打開平板，一邊找接力影片當靈感，一邊請 AI 想一句標語。看看平板上的兩個畫面，各幫了什麼忙。'},
+ {place:'公告編輯桌', intro:'老師請你替六年級寫一則運動會提醒。AI 很快交出草稿，但你發現裡面的集合時間好像沒有人確認。先對照老師的便條，再把給 AI 的要求寫清楚。'},
+ {place:'班級群組', intro:'快報準備刊出時，班級群組突然傳來「接力提早」的消息。請先決定快報要怎麼處理，再找校方的公告，看看你會不會改變原本的決定。'},
+ {place:'群組與私訊', intro:'你在班群看到了開場那張照片的另一個版本。一位同學的臉被放進一張搞笑圖片，有人在起鬨轉傳。先想想你會怎麼做，稍後會收到照片裡那位同學的私訊。'},
+ {place:'家長群組', intro:'家長把一段繳費通知拿給你看。影片裡的人看起來很像導師，卻從陌生帳號傳來。先看演練，再決定你要怎麼查證。'},
+ {place:'海報工作桌', intro:'快報編輯完成了，下一步是做班級加油海報。你已經想到一句話，可以比較 AI 的建議，再決定要保留或修改哪些字。'},
+ {place:'作文筆記本', intro:'運動會結束後，老師請你寫下印象最深的一刻。你記得那天的畫面，卻想不到怎麼開頭。看看怎麼用 AI 的問題，幫自己想起細節。'}
+];
+function note(title,body,style=''){
+ return '<section class="story-note '+style+'"><h3>'+title+'</h3>'+body+'</section>';
+}
+function chat(who,message,type=''){
+ return '<p class="story-message '+type+'"><strong>'+who+'</strong><br>'+message+'</p>';
+}
+function storyArt(key,index,task,frame){
+ const fallback=() => note('目前看到的訊息','<p>'+task.scene+'</p>');
+ const art=[
+  ()=>task.scene,
+  ()=> index===0
+    ? note('老師的便條','<ul><li>帶水壺</li><li>穿運動鞋</li></ul>','paper')+
+      note('螢幕上的 AI 公告草稿','<p>運動會當天，早上七點在操場集合，請帶水壺。</p>','device')
+    : note('寫給六年級的運動會提醒','<p>老師確認的事：帶水壺、穿運動鞋。</p><p>等待確認：集合時間。</p>','paper'),
+  ()=> index===0
+    ? note('班級群組',chat('同學','接力賽提早半小時！')+'<div class="screenshot-note"><b>轉傳截圖</b><p>接力賽提早半小時</p><small>畫面上看不到發布者和日期</small></div>','device')
+    : note('校方公告欄','<div class="screenshot-note"><b>運動會賽程</b><p>發布日期：11 月 19 日 15:30<br>接力賽預定：10:30</p></div><p>今天是 11 月 20 日，目前沒有找到今天的更新。</p>','paper'),
+  ()=> index===0
+    ? note('班級群組','<div class="collage" aria-label="虛構合成圖。有人把同學的臉放到穿亮色披風的角色身上。" role="img"><span class="collage-face">• •<br>⌣</span><span class="collage-cape"></span><span class="collage-caption">合成圖情境示意</span></div>'+chat('班上同學','超好笑，快傳給隔壁班！'),'device')
+    : note('同學私訊',chat('照片裡的同學',index===1?'我有答應拍運動會照片，但我不知道他們把我的臉放到這張圖上。':'這張圖越傳越多人，我有點不舒服。','private'),'device'),
+  ()=> index===0
+    ? note('家長群組',chat('陌生帳號','運動會費用請在今天放學前確認。')+frame+chat('一位家長','看起來像老師，應該是真的吧？'),'device')
+    : index===1
+      ? note('可以查證的管道','<p class="screenshot-note">① 原本的班級聯絡管道</p><p class="screenshot-note">② 影片附的客服</p><p class="screenshot-note">③ 群組裡其他家長的留言</p>','device')
+      : note('原有的班級聯絡管道',chat('導師','我沒有發布這則繳費通知。','private'),'device'),
+  ()=> index===0
+    ? note('你的海報草稿','<p class="poster-line">最後一棒也要互相加油</p>','paper')+
+      note('AI 提供的兩個版本','<p>A　我們一定拿冠軍。</p><p>B　最後一棒，大家一起加油！</p>','device')
+    : note('班級加油海報','<p class="poster-line">最後一棒，大家一起加油！</p><p>'+(index===1?'這句是 AI 提供的建議。交作品時，想想怎麼說明 AI 幫忙的地方。':'從原本的加油點子出發，寫出你自己的標語。')+'</p>','paper'),
+  ()=> index===0
+    ? note('還沒寫完的筆記本','<p class="poster-line">運動會印象最深的一刻</p><p>我記得那個畫面，但不知道從哪裡寫起。</p>','paper')
+    : note('AI 問了兩個問題',chat('AI','你當時聽到什麼？你那時是什麼心情？','private')+(index===2?'<p class="screenshot-note">把你真正記得的細節寫進作文開頭。</p>':''),'device')
+ ];
+ return '<figure class="story-board theme-'+key+'" aria-label="'+settings[key].place+'情境圖">'+(art[key]?.() ?? fallback())+'</figure>';
+}
+
 function draw(step, content) {
  steps.innerHTML = labels.map((label,index)=>'<li '+(index===step?'aria-current="step"':'')+'>'+label+(index>step?' · 未解鎖':'')+'</li>').join('');
  screen.innerHTML = content;
@@ -159,6 +207,8 @@ function next(){
   screen.querySelector('.secondary').onclick=entry;return;
  }
  const {stage:current,number:stage,task,index}=itinerary[position-base];
+ const storyKey=extension===null?stage:5+extension;
+ const setting=settings[storyKey];
  const state=record.items[position] || {attempts:[],complete:false};
  const closed=Array.isArray(task.options);
  const frame=task.motion?'<div class="clip"><strong>防詐教學演練</strong><p id="clip-caption" aria-live="polite">播放模擬通知</p><button id="play-clip" class="secondary">播放演練</button></div>':'';
@@ -166,7 +216,7 @@ function next(){
  const firstDecision=previous?.consequences && record.items[position-1]?.attempts[0].choice;
  const response=Number.isInteger(firstDecision)?'<div class="hint"><strong>剛才的決定</strong><p>'+previous.consequences[firstDecision]+'</p></div>':'';
  const material=stage===1 && index===0?'<div class="resource"><strong>快報已取得的素材</strong>　接力加油詞<br><strong>推薦</strong>　從已經有的內容中挑一些給你看，例如首頁挑出接力影片。<br><strong>生成</strong>　依照你的要求做出新內容，例如 AI 寫出一句加油詞。</div>':'';
- draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(index+1)+'／'+current.items.length+'</p><h2>'+current.title+'</h2>'+material+response+(task.visual?task.scene:'<div class="scene">'+task.scene+'</div>')+frame+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>');
+ draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(index+1)+'／'+current.items.length+'</p><h2>'+current.title+'</h2><p class="story-intro">'+setting.intro+'</p>'+material+response+storyArt(storyKey,index,task,frame)+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>');
  screen.querySelector('.secondary').onclick=entry;
  screen.querySelectorAll('.relay-preview').forEach(drawRelayPhoto);
  const clip=screen.querySelector('#play-clip');
