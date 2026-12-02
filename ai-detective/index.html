@@ -143,7 +143,7 @@ function draw(step, content) {
   const stage=i-2;
   const completed=stage>=0 && stage<stages.length && stageCompleted(stage);
   const unlocked=i<=1 || i===step || completed ||
-    (stage>0 && stage<stages.length && stageCompleted(stage-1)) ||
+    (stage>0 && stage<stages.length && stageCompleted(stage-1) && (stage!==3 || record.discussionDone || record.items[stageOffset(3)])) ||
     (i===7 && stageCompleted(stages.length-1));
   return '<li '+(i===step?'aria-current="step"':'')+'>'+
     (completed?'<button type="button" data-review-stage="'+stage+'" aria-label="回看 '+label+'">'+label+'</button>':label+(!unlocked?' · 未解鎖':''))+'</li>';
@@ -282,6 +282,17 @@ function showReview(){
  if(stage===1 && stageCompleted(1))add('看海報修正結果',()=>showPosterReview(true));
  add('回到目前進度',resume,false);
 }
+function discussionPause(){
+ draw(4,'<h2>先停下來，一起討論</h2><p class="story-intro">班群查證任務完成了。請和搭檔討論，再由老師帶全班分享。</p><div class="scene"><strong>你的決定</strong><p id="discussion-answer"></p></div><div class="resource"><strong>討論看看</strong><ol><li>你會把接力賽提早的消息加進海報嗎？為什麼？</li><li>班群截圖和學校公告，哪些地方讓你想再確認？</li><li>如果要確認今天的賽程，你會問誰或查哪裡？</li></ol></div><p>等老師說可以繼續後，再按下面的按鈕。</p><button id="continue-discussion">討論結束，繼續闖關</button><p id="discussion-error" role="alert"></p>');
+ const answer=record.items[stageOffset(2)+stages[2].items.length-1]?.attempts.at(-1)?.answer || '';
+ document.querySelector('#discussion-answer').textContent=answer;
+ document.querySelector('#continue-discussion').onclick=()=>{
+  record.discussionDone=true;
+  try {localStorage.setItem(prefix+identity.key,JSON.stringify(record));}
+  catch {record.discussionDone=false;document.querySelector('#discussion-error').textContent='無法儲存進度，請再試一次。';return;}
+  next();
+ };
+}
 function next(){
  if(review){showReview();return;}
  if(!record.survey){survey();return;}
@@ -293,6 +304,8 @@ function next(){
  while(position<base+count && record.items[position]?.complete)position++;
  const afterPoster = stages[0].items.length + stages[1].items.length;
  if(extension===null && position===afterPoster && !record.posterReviewed && !record.items[position]){showPosterReview();return;}
+ const afterDiscussion=stages.slice(0,3).reduce((sum,stage)=>sum+stage.items.length,0);
+ if(extension===null && position===afterDiscussion && !record.discussionDone && !record.items[position]){discussionPause();return;}
  if(position===base+count){
   draw(7,'<h2>'+ (extension===null?'主線任務完成':'延伸任務完成') +'</h2><p>你的作答已儲存'+(endpoint?'到老師的試算表':'於這個瀏覽器')+'。</p><section class="scene"><h3>全班回顧｜5 分鐘</h3><p><strong>理由 A</strong>　看到班群說接力提早，我原本想把消息加進海報。</p><p><strong>理由 B</strong>　班群截圖沒有日期，校方公告又是昨天的。我想先問老師今天有沒有更新，再決定是否加進海報。</p><p>哪一條線索會讓你改變決定？如果同學的照片正在被轉傳，或家人收到催繳影片，你會找誰幫忙？</p></section><p><button data-extension="0">延伸：一起做加油標語</button> <button data-extension="1" '+(record.items[17]?.complete?'':'disabled')+'>延伸：用 AI 幫自己學習'+(record.items[17]?.complete?'':'（待解鎖）')+'</button></p><button class="secondary">返回入口</button>');
   screen.querySelectorAll('[data-extension]').forEach(button=>{
