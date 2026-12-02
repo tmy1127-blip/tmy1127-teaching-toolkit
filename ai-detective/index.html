@@ -32,8 +32,8 @@ const stages = [
   {scene:'<div class="compare"><section class="example" aria-labelledby="example-a"><h3 id="example-a"><span>A</span> 短影片首頁</h3><p class="example-note">看完一支接力影片，首頁出現這些影片。</p><div class="video-feed"><article><div class="thumbnail"><canvas class="relay-preview" width="260" height="125" aria-label="插畫風接力比賽縮圖" role="img"></canvas><span aria-hidden="true">▶</span></div><strong>接力賽最後一棒</strong><small>上週發布</small></article><article><div class="thumbnail"><canvas class="relay-preview" width="260" height="125" aria-label="插畫風接力練習縮圖" role="img"></canvas><span aria-hidden="true">▶</span></div><strong>接力棒怎麼交？</strong><small>上個月發布</small></article></div></section><section class="example" aria-labelledby="example-b"><h3 id="example-b"><span>B</span> 我和 AI 的對話</h3><p class="chat mine"><small>我</small>幫我們班寫一句接力加油詞。</p><p class="chat ai"><small>AI</small>接力棒握緊，下一棒換我衝！</p></section></div>', visual:true,prompt:'A 和 B 各幫我們做了什麼？',options:['A 挑了原本就有的影片；B 寫出一句新的加油詞。','A 做了兩支新影片；B 找來一句原本就有的加油詞。','A 和 B 都只是在找原本就有的東西。'],answer:0,hints:['先看 A 的影片發布日期，再讀 B 裡同學向 AI 提出的要求。','A 的影片之前就有人上傳。B 的同學請 AI 做了什麼？']}
  ]},
  {title:'跟 AI 把需求說清楚', items:[
-  {scene:'你只輸入「幫我寫運動會公告」，AI 回覆「早上七點在操場集合，請帶水壺」。老師只確認過要帶水壺和穿運動鞋。',prompt:'公告中哪一項需要先拿掉或查證？',options:['帶水壺','早上七點在操場集合','運動會'],answer:1,hints:['把 AI 草稿和老師確認的事項逐一比對。','哪一項是老師提供的資訊裡沒有出現的？']},
-  {scene:'現在換你擬指令。想想對象、要提醒的事，以及哪些資料還不知道。',prompt:'用你自己的話寫一句可以交給 AI 的指令。',placeholder:'請寫一則給……的提醒，內容……'}
+  {scene:'你只輸入「幫我寫運動會公告」，AI 回覆「早上七點在操場集合，請帶水壺」。老師只確認過要帶水壺和穿運動鞋。',prompt:'AI 寫了哪一件老師沒說的事？',options:['帶水壺','早上七點在操場集合','穿運動鞋'],answer:1,hints:['比較兩張卡。哪一行只出現在 AI 寫的版本？','老師的便條提到水壺和運動鞋。有寫幾點集合嗎？']},
+  {scene:'現在換你擬指令。想想對象、要提醒的事，以及哪些資料還不知道。',prompt:'如果再問 AI 一次，你會怎麼請它幫忙？',placeholder:'請幫我寫一則給＿＿的提醒。只寫＿＿和＿＿。'}
  ]},
  {title:'查證班群急訊',items:[
   {scene:'班群｜「接力賽提早半小時！」有人附了截圖，但看不到發布單位。',prompt:'你現在會怎麼處理快報？',options:['立刻發布「接力提早半小時」','暫緩發布，先確認來源','請 AI 猜哪個時間對'],consequences:['同學看到快報開始更改集合計畫，卻沒有人能說出消息來源。','快報先保留，現在可以回頭找校方公布的賽程。','AI 也沒有取得最新校方公告，猜測無法確認時間。']},
@@ -65,7 +65,7 @@ const extensions = [
 
 const settings = [
  {place:'快報編輯室', intro:'運動會快報缺了一句加油詞。你和搭檔打開平板，一邊找接力影片當靈感，一邊請 AI 想一句標語。看看平板上的兩個畫面，各幫了什麼忙。'},
- {place:'公告編輯桌', intro:'老師請你替六年級寫一則運動會提醒。AI 很快交出草稿，但你發現裡面的集合時間好像沒有人確認。先對照老師的便條，再把給 AI 的要求寫清楚。'},
+ {place:'公告編輯桌', intro:'運動會快到了。老師留了一張便條，請你根據便條寫一則提醒。AI 先寫了一份，你要幫忙檢查。'},
  {place:'班級群組', intro:'快報準備刊出時，班級群組突然傳來「接力提早」的消息。請先決定快報要怎麼處理，再找校方的公告，看看你會不會改變原本的決定。'},
  {place:'群組與私訊', intro:'你在班群看到了開場那張照片的另一個版本。一位同學的臉被放進一張搞笑圖片，有人在起鬨轉傳。先想想你會怎麼做，稍後會收到照片裡那位同學的私訊。'},
  {place:'家長群組', intro:'家長把一段繳費通知拿給你看。影片裡的人看起來很像導師，卻從陌生帳號傳來。先看演練，再決定你要怎麼查證。'},
@@ -83,9 +83,9 @@ function storyArt(key,index,task,frame){
  const art=[
   ()=>task.scene,
   ()=> index===0
-    ? note('老師的便條','<ul><li>帶水壺</li><li>穿運動鞋</li></ul>','paper')+
-      note('螢幕上的 AI 公告草稿','<p>運動會當天，早上七點在操場集合，請帶水壺。</p>','device')
-    : note('寫給六年級的運動會提醒','<p>老師確認的事：帶水壺、穿運動鞋。</p><p>等待確認：集合時間。</p>','paper'),
+    ? note('老師寫的','<ul><li>帶水壺</li><li>穿運動鞋</li></ul>','paper')+
+      note('AI 寫的','<ul><li>帶水壺</li><li>穿運動鞋</li><li>早上七點在操場集合</li></ul>','device')
+    : note('寫給六年級的運動會提醒','<p>老師說要帶水壺、穿運動鞋。集合時間還沒公布。</p><p>寫給 AI 時，告訴它「要提醒誰」和「只可以寫哪些事」。</p>','paper'),
   ()=> index===0
     ? note('班級群組',chat('同學','接力賽提早半小時！')+'<div class="screenshot-note"><b>轉傳截圖</b><p>接力賽提早半小時</p><small>畫面上看不到發布者和日期</small></div>','device')
     : note('校方公告欄','<div class="screenshot-note"><b>運動會賽程</b><p>發布日期：11 月 19 日 15:30<br>接力賽預定：10:30</p></div><p>今天是 11 月 20 日，目前沒有找到今天的更新。</p>','paper'),
@@ -215,8 +215,9 @@ function next(){
  const previous=current.items[index-1];
  const firstDecision=previous?.consequences && record.items[position-1]?.attempts[0].choice;
  const response=Number.isInteger(firstDecision)?'<div class="hint"><strong>剛才的決定</strong><p>'+previous.consequences[firstDecision]+'</p></div>':'';
- const material=stage===1 && index===0?'<div class="resource"><strong>快報已取得的素材</strong>　接力加油詞<br><strong>推薦</strong>　從已經有的內容中挑一些給你看，例如首頁挑出接力影片。<br><strong>生成</strong>　依照你的要求做出新內容，例如 AI 寫出一句加油詞。</div>':'';
- draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(index+1)+'／'+current.items.length+'</p><h2>'+current.title+'</h2><p class="story-intro">'+setting.intro+'</p>'+material+response+storyArt(storyKey,index,task,frame)+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>');
+ const material=storyKey===1 && index===0?'<details class="resource"><summary>回顧上一關：推薦和生成</summary><strong>快報已取得的素材</strong>　接力加油詞<br><strong>推薦</strong>　從已經有的內容中挑一些給你看，例如首頁挑出接力影片。<br><strong>生成</strong>　依照你的要求做出新內容，例如 AI 寫出一句加油詞。</details>':'';
+ const direction=storyKey===1?'<p class="resource"><strong>'+(index===0?'先比一比兩張卡。找出 AI 多寫的那一項。':'剛才找到 AI 自己加上的集合時間。現在換你打字，寫一句話請 AI 重寫。')+'</strong></p>':'';
+ draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(index+1)+'／'+current.items.length+'</p><h2>'+current.title+'</h2><p class="story-intro">'+setting.intro+'</p>'+direction+response+storyArt(storyKey,index,task,frame)+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>'+material);
  screen.querySelector('.secondary').onclick=entry;
  screen.querySelectorAll('.relay-preview').forEach(drawRelayPhoto);
  const clip=screen.querySelector('#play-clip');
