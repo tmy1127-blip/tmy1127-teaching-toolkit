@@ -22,7 +22,7 @@
 <script>
 const screen = document.querySelector('#screen');
 const steps = document.querySelector('#steps');
-const labels = ['進場','使用調查','生活中的 AI','說清楚需求','查證班群','照片合成','影片防詐','主線完成'];
+const labels = ['進場','使用調查','生活中的 AI','說清楚需求','查證','照片合成','影片防詐','主線完成'];
 const prefix = 'gecko-ai-detective-v3:';
 const endpoint = window.CLASSROOM_ENDPOINT || '';
 let classroomCode = '';
@@ -231,7 +231,7 @@ function survey(){
  };
 }
 function showPosterReview(readOnly=false){
- draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><div class="story-board poster-review">'+note('<span class="verdict correct">你的海報</span>',poster(false,record.posterValues),'device')+'</div><p class="muted">這張海報依你填寫的內容排版。請檢查是否符合老師的便條。</p><button type="button" id="save-poster" class="secondary">截圖存檔</button> <button type="button" id="edit-poster" class="secondary">修改海報內容</button> <button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
+ draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><div class="story-board poster-review">'+note('<span class="verdict correct">你的海報</span>',poster(false,record.posterValues),'device')+'</div><p class="muted">這張海報依你填寫的內容排版。請檢查是否符合老師的便條。</p><button type="button" id="save-poster" class="secondary">截圖存檔</button> <button type="button" id="edit-poster" class="secondary">修改海報內容</button> <button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證')+'</button><p id="review-error" role="alert"></p>');
  document.querySelector('#save-poster').onclick=async()=>{
   const button=document.querySelector('#save-poster');
   const message=document.querySelector('#review-error');
@@ -280,16 +280,26 @@ function showReview(){
  if(index>0)add('回上一題',()=>openReview(stage,index-1));
  if(record.items[stageOffset(stage)+index+1]?.complete && index+1<current.items.length)add('看下一題',()=>openReview(stage,index+1));
  if(stage===1 && stageCompleted(1))add('看海報修正結果',()=>showPosterReview(true));
+ if(stage===2 && record.discussionLearning)add('查看我學到什麼',()=>{const panel=document.createElement('div');panel.className='resource';const label=document.createElement('strong');label.textContent='我學到什麼？';const answer=document.createElement('p');answer.textContent=record.discussionLearning;panel.append(label,answer);actions.before(panel);});
  add('回到目前進度',resume,false);
 }
 function discussionPause(){
- draw(4,'<h2>先停下來，一起討論</h2><p class="story-intro">班群查證任務完成了。請和搭檔討論，再由老師帶全班分享。</p><div class="scene"><strong>你的決定</strong><p id="discussion-answer"></p></div><div class="resource"><strong>討論看看</strong><ol><li>你會把接力賽提早的消息加進海報嗎？為什麼？</li><li>同學的訊息和學校公告，哪些地方讓你想再確認？</li><li>如果要確認今天的賽程，你會問誰或查哪裡？</li></ol></div><p>等老師說可以繼續後，再按下面的按鈕。</p><button id="continue-discussion">討論結束，繼續闖關</button><p id="discussion-error" role="alert"></p>');
+ draw(4,'<h2>先停下來，一起討論</h2><p class="story-intro">班群查證任務完成了。請和搭檔討論，再由老師帶全班分享。</p><div class="scene"><strong>你的決定</strong><p id="discussion-answer"></p></div><div class="resource"><strong>討論看看</strong><ol><li>你會把接力賽提早的消息加進海報嗎？為什麼？</li><li>同學的訊息和學校公告，哪些地方讓你想再確認？</li><li>如果要確認今天的賽程，你會問誰或查哪裡？</li></ol></div><form id="discussion-form"><label for="learning-note"><strong>我學到什麼？</strong></label><textarea id="learning-note" name="learning" maxlength="300" required placeholder="這次討論讓我學到……"></textarea><p>等老師說可以繼續後，再按下面的按鈕。</p><button id="continue-discussion">儲存想法，繼續闖關</button><p id="feedback" role="alert"></p></form>');
  const answer=record.items[stageOffset(2)+stages[2].items.length-1]?.attempts.at(-1)?.answer || '';
  document.querySelector('#discussion-answer').textContent=answer;
- document.querySelector('#continue-discussion').onclick=()=>{
+ const field=document.querySelector('#learning-note');
+ field.value=drafts.get('discussion') ?? record.discussionLearning ?? '';
+ field.addEventListener('input',()=>drafts.set('discussion',field.value));
+ document.querySelector('#discussion-form').onsubmit=async e=>{
+  e.preventDefault();
+  const learning=field.value.trim();
+  if(!learning){document.querySelector('#feedback').textContent='請先寫下你的想法。';return;}
+  const previous=record.discussionLearning;
+  record.discussionLearning=learning;
   record.discussionDone=true;
-  try {localStorage.setItem(prefix+identity.key,JSON.stringify(record));}
-  catch {record.discussionDone=false;document.querySelector('#discussion-error').textContent='無法儲存進度，請再試一次。';return;}
+  const payload={kind:'task',position:21,title:'查證討論',prompt:'我學到什麼？',attempts:[learning],hints:[],complete:true};
+  if(!await save(payload,e.target)){record.discussionLearning=previous;record.discussionDone=false;return;}
+  drafts.delete('discussion');
   next();
  };
 }
