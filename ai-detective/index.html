@@ -96,7 +96,7 @@ function storyArt(key,index,task,frame){
       note('AI 做的第一版海報',poster(true),'device')
     : note('老師的便條','<ul><li>提醒對象：六年級同學</li><li>要帶水壺、穿運動鞋</li><li>集合時間還沒公布</li></ul>','paper'),
   ()=> index===0
-    ? note('班級群組',chat('同學','接力賽提早半小時！')+'<div class="screenshot-note"><b>轉傳截圖</b><p>接力賽提早半小時</p><small>畫面上看不到發布者和日期</small></div>','device')
+    ? note('班級群組',chat('同學　11 月 20 日 08:10','接力賽提早半小時！')+'<div class="screenshot-note"><b>轉傳截圖</b><p>接力賽提早半小時</p><small>畫面上看不到發布者和日期</small></div>','device')
     : note('校方公告欄','<div class="screenshot-note"><b>運動會賽程</b><p>發布日期：11 月 19 日 15:30<br>接力賽預定：10:30</p></div><p>今天是 11 月 20 日，目前沒有找到今天的更新。</p>','paper'),
   ()=> index===0
     ? note('班級群組','<div class="collage" aria-label="虛構合成圖。有人把同學的臉放到穿亮色披風的角色身上。" role="img"><span class="collage-face">• •<br>⌣</span><span class="collage-cape"></span><span class="collage-caption">合成圖情境示意</span></div>'+chat('班上同學','超好笑，快傳給隔壁班！'),'device')
