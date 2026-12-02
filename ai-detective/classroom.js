@@ -1,0 +1,1 @@
+window.CLASSROOM_ENDPOINT = '';

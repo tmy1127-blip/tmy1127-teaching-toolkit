@@ -2,24 +2,44 @@
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>六年級 AI 偵探隊｜小壁虎老師</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f3ed;color:#202522;font:17px/1.65 system-ui,sans-serif}header{background:#182c25;color:white;padding:16px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;align-items:center}header span{color:#d8e7d9}main,footer{max-width:850px;margin:auto;padding:22px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:.24em 0}.cover{background:#244238;color:white;border-radius:22px;padding:clamp(20px,5vw,42px);margin-bottom:18px}.cover p{margin-bottom:0}.tag{color:#ffd783;font-size:.92rem;font-weight:700}.card{background:white;padding:clamp(16px,4vw,28px);border-radius:18px;border:1px solid #dbdcd4;margin:12px 0}h2{margin-top:0;line-height:1.25}fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}legend{font-weight:700;margin-bottom:6px}button,select,textarea{font:inherit}button,select{min-height:48px}button{background:#a63d2c;color:white;border:0;border-radius:10px;padding:8px 18px;font-weight:700;cursor:pointer}button.secondary{background:#e9efe8;color:#20362b}select,textarea{display:block;width:100%;border:1px solid #7b887e;border-radius:8px;padding:8px;color:#202522;background:white;margin:4px 0 14px}textarea{min-height:100px}.option{display:flex;gap:10px;align-items:center;min-height:48px;border:1px solid #d3dcd3;border-radius:9px;padding:8px 12px;margin:6px 0;cursor:pointer}.option:has(input:checked){background:#e5f2e8;border-color:#43765b}.option input{width:20px;height:20px;flex:none}.scene{background:#e9efe8;border-left:4px solid #48755d;padding:13px 17px;border-radius:8px;margin-bottom:18px}.scene p{margin:.25em 0}.hint{background:#fff0ca;padding:12px;border-radius:8px;margin:12px 0}.steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.steps li{background:#e4e4db;border-radius:8px;padding:5px 10px;font-size:.9rem}.steps [aria-current]{background:#244238;color:white}.muted,footer{color:#4c5850}footer{font-size:.9rem}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #075e9b;outline-offset:2px}video{width:100%;max-width:480px;display:block;margin:10px 0}
+*{box-sizing:border-box}body{margin:0;background:#f6f3ed;color:#202522;font:17px/1.65 system-ui,sans-serif}header{background:#182c25;color:white;padding:16px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;align-items:center}header span{color:#d8e7d9}main,footer{max-width:850px;margin:auto;padding:22px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:.24em 0}.cover{background:#244238;color:white;border-radius:22px;padding:clamp(20px,5vw,42px);margin-bottom:18px}.cover p{margin-bottom:0}.tag{color:#ffd783;font-size:.92rem;font-weight:700}.card{background:white;padding:clamp(16px,4vw,28px);border-radius:18px;border:1px solid #dbdcd4;margin:12px 0}h2{margin-top:0;line-height:1.25}fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}legend{font-weight:700;margin-bottom:6px}button,select,textarea{font:inherit}button,select,.class-code{min-height:48px}button{background:#a63d2c;color:white;border:0;border-radius:10px;padding:8px 18px;font-weight:700;cursor:pointer}button.secondary{background:#e9efe8;color:#20362b}button:disabled{background:#dedfd9;color:#565d57;cursor:default}select,textarea,.class-code{font:inherit;display:block;width:100%;border:1px solid #7b887e;border-radius:8px;padding:8px;color:#202522;background:white;margin:4px 0 14px}textarea{min-height:100px}.option{display:flex;gap:10px;align-items:center;min-height:48px;border:1px solid #d3dcd3;border-radius:9px;padding:8px 12px;margin:6px 0;cursor:pointer}.option:has(input:checked){background:#e5f2e8;border-color:#43765b}.option input{width:20px;height:20px;flex:none}.scene{background:#e9efe8;border-left:4px solid #48755d;padding:13px 17px;border-radius:8px;margin-bottom:18px}.scene p{margin:.25em 0}.hint{background:#fff0ca;padding:12px;border-radius:8px;margin:12px 0}.steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.steps li{background:#e4e4db;border-radius:8px;padding:5px 10px;font-size:.9rem}.steps [aria-current]{background:#244238;color:white}.muted,footer{color:#4c5850}footer{font-size:.9rem}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #075e9b;outline-offset:2px}video{width:100%;max-width:480px;display:block;margin:10px 0}
 </style>
 <header><strong>小壁虎老師</strong><span>六年級・AI 素養</span></header>
 <main>
-<section class="cover"><div class="tag">運動會前一天</div><h1>六年級 AI 偵探隊</h1><p>兩人一起找線索，再各自做出判斷。</p></section>
+<section class="cover"><div class="tag">運動會前一天</div><h1>六年級 AI 偵探隊</h1><p>運動會快報要出刊了，偏偏班群傳來一張可能被改過的照片。兩人一起找線索，再各自做出判斷。</p></section>
 <ol class="steps" id="steps" aria-label="闖關進度"></ol>
 <section class="card" id="screen"></section>
-<p class="muted" id="storage">試玩資料只儲存在目前的瀏覽器。請使用測試座號，文字欄請勿填寫姓名或其他個人資料。</p>
+<p class="muted" id="storage">作答目前只儲存在使用中的瀏覽器。請使用測試座號，文字欄請勿填寫姓名或其他個人資料。</p>
 </main>
-<footer>教材引用｜115年中小學ai之學習應用手冊-國小生聰明用1150920（第肆章第 34–38 頁、第陸章第 52–57 頁）<br>小壁虎老師設計</footer>
+<footer>教材引用｜115年中小學ai之學習應用手冊-國小生聰明用1150920（第壹至陸章）<br>小壁虎老師設計</footer>
+<script src="classroom.js"></script>
 <script>
 const screen = document.querySelector('#screen');
 const steps = document.querySelector('#steps');
-const labels = ['進場','使用調查','照片合成','影片防詐','完成'];
-const prefix = 'gecko-ai-pilot-v1:';
+const labels = ['進場','使用調查','生活中的 AI','說清楚需求','查證班群','照片合成','影片防詐','主線完成'];
+const prefix = 'gecko-ai-detective-v2:';
+const endpoint = window.CLASSROOM_ENDPOINT || '';
+let classroomCode = '';
+if(endpoint)document.querySelector('#storage').textContent='作答會送至老師的試算表，並在目前的瀏覽器保留進度。文字欄請勿填寫姓名或其他個人資料。';
 let identity = null;
 let record = null;
+let extension = null;
 const stages = [
+ {title:'生活中的 AI', items:[
+  {scene:'快報編輯室｜你接連看了三支接力影片，首頁就顯示更多現成的接力影片。',prompt:'這個畫面主要呈現哪一種功能？',options:['推薦現有內容','生成新的影片','查證新聞'],answer:0,hints:['注意影片原本就已經在平台上了。','首頁是從現有影片裡幫你挑選。']},
+  {scene:'另一個工具收到「寫一句接力加油詞」，回覆了「接力棒握緊，下一棒換我衝！」',prompt:'它做了什麼事？',options:['推薦現有影片','依照要求生成一段文字','確認接力賽的時間'],answer:1,hints:['看看工具收到的要求和回覆。','這次工具交給你的是一段寫出來的新文字。']},
+  {scene:'同學說：「我的首頁都是接力影片，所以全班應該都在看接力。」',prompt:'哪個線索值得先提醒他？',options:['每個人的使用紀錄可能不同','首頁推薦等於全班調查','有 AI 幫忙就能知道所有人的想法'],answer:0,hints:['想想兩個人的首頁畫面會不會完全一樣？','你自己的觀看紀錄只能說明你看過什麼。']}
+ ]},
+ {title:'跟 AI 把需求說清楚', items:[
+  {scene:'你只輸入「幫我寫運動會公告」，AI 回覆「早上七點在操場集合，請帶水壺」。老師只確認過要帶水壺和穿運動鞋。',prompt:'公告中哪一項需要先拿掉或查證？',options:['帶水壺','早上七點在操場集合','運動會'],answer:1,hints:['把 AI 草稿和老師確認的事項逐一比對。','哪一項是老師提供的資訊裡沒有出現的？']},
+  {scene:'編輯室要修正公告。對象是六年級同學，內容只保留老師已確認的事項。',prompt:'哪個要求最清楚？',options:['幫我寫得更厲害','寫一則給六年級的提醒，只寫帶水壺和穿運動鞋，不加集合時間','你自己想一個集合時間吧'],answer:1,hints:['好的要求會交代要寫給誰，以及能使用哪些資訊。','找出同時提到對象和已確認事項的那句。']},
+  {scene:'現在換你擬指令。想想對象、要提醒的事，以及哪些資料還不知道。',prompt:'用你自己的話寫一句可以交給 AI 的指令。',placeholder:'請寫一則給……的提醒，內容……'}
+ ]},
+ {title:'查證班群急訊',items:[
+  {scene:'班群有同學貼了一張截圖，說接力賽提早半小時。沒有人說截圖來自哪裡。',prompt:'手上只有這張截圖，你會先怎麼做？',options:['立刻發布','暫緩發布，找原始來源','請 AI 猜哪個時間對'],answer:1,hints:['現在你只知道有人轉貼，還不知道最早是誰發布。','先停一下，再找能確認賽程的人或公告。']},
+  {scene:'線索桌｜甲：AI 草稿引用班群截圖。乙：學校網站上昨天的賽程。丙：另一位同學轉傳同一張截圖。',prompt:'哪張線索最值得先點開，確認校方公布了什麼？',options:['甲：AI 草稿','乙：學校網站的賽程','丙：同一張截圖的轉傳'],answer:1,hints:['兩處都寫同一件事，可能只用了同一個來源。','找得出發布單位和日期的線索，才方便繼續查。']},
+  {scene:'學校網站的賽程是昨天公布的，今天是否有更新還不清楚。',prompt:'你現在會發布、改寫還是暫緩？寫下你的理由和下一步。',placeholder:'我會……，因為……。下一步我會……'}
+ ]},
  {title:'我的照片怎麼變成梗圖？', items:[
   {scene:'班級群組｜有人把同學的臉合成到一張搞笑圖片上，還留言：「超好笑，快傳給隔壁班！」', prompt:'你收到這張圖後，會先怎麼做？', options:['先傳給朋友看','先不轉傳，弄清楚照片是怎麼來的','只傳給熟的同學'], answer:1, hints:['你每轉傳一次，就會多一些人看到。照片裡的同學知道這張圖嗎？','想想哪個做法能先讓圖片停止擴散。']},
   {scene:'同學私訊｜「我有答應拍運動會照片，但我不知道他們把我的臉放到這張圖上。」', prompt:'從這則訊息可以確定，他答應了哪件事？', options:['把臉合成到梗圖','把梗圖傳到群組','拍運動會照片'], answer:2, hints:['找出同學說「我有答應」的那件事。','把拍照、改圖、分享分開想。哪一項有明確的同意？']},
@@ -31,22 +51,54 @@ const stages = [
   {scene:'你可以提醒家人暫停操作，再透過你本來就知道的管道查證。', prompt:'打字寫一則給家人的提醒。你會請他先停止做什麼？接著去哪裡確認？', placeholder:'先不要……。我們可以……'}
  ]}
 ];
+const extensions = [
+ {title:'延伸｜一起做加油標語',items:[
+  {scene:'你想到「最後一棒也要互相加油」。AI 提議 A「我們一定拿冠軍」和 B「最後一棒，大家一起加油！」',prompt:'哪一句最接近你原本的想法？',options:['A','B'],answer:1,hints:['你的點子重視互相加油。','找出還保留原意的版本。']},
+  {scene:'作品要交給老師，AI 幫你提出了標語選項。',prompt:'你可以怎麼讓老師知道 AI 幫忙的地方？',options:['註明 AI 提供標語建議','說是 AI 完成整份作品','把 AI 協助的部分藏起來'],answer:0,hints:['回想 AI 實際幫忙了哪一段。','寫清楚 AI 幫你做了什麼即可。']},
+  {scene:'輪到你替運動會快報寫標語。',prompt:'寫出自己的版本，再說明你保留或改了什麼。',placeholder:'我的標語是……。我保留／修改了……'}
+ ]},
+ {title:'延伸｜用 AI 幫自己學習',items:[
+  {scene:'要寫〈運動會印象最深的一刻〉，你腦中有畫面，但一時寫不出來。',prompt:'怎麼請 AI 幫忙，還能保留自己的經驗？',options:['請 AI 代寫整篇','請 AI 問幾個能幫我想起細節的問題','請 AI 捏造我沒經歷過的事'],answer:1,hints:['想一想哪種用法會讓你想起自己的經歷。','挑一個由你自己回答與寫作的做法。']},
+  {scene:'AI 問了「你當時聽到什麼？」與「你那時是什麼心情？」',prompt:'哪一種材料可以用在你的記敘文？',options:['自己記得的聲音與心情','AI 自行編出來的描述','同學的私人訊息'],answer:0,hints:['題目要寫的是你自己的經歷。','從你親身看到、聽到或感受到的細節開始。']},
+  {scene:'從一個場景細節開始。',prompt:'寫下你自己的作文開頭。',placeholder:'當時我看到／聽到……'}
+ ]}
+];
 function draw(step, content) {
- steps.innerHTML = labels.map((label,index)=>'<li '+(index===step?'aria-current="step"':'')+'>'+label+'</li>').join('');
+ steps.innerHTML = labels.map((label,index)=>'<li '+(index===step?'aria-current="step"':'')+'>'+label+(index>step?' · 未解鎖':'')+'</li>').join('');
  screen.innerHTML = content;
 }
 function options(name,values,type='radio'){
  return values.map((value,index)=>'<label class="option"><input type="'+type+'" name="'+name+'" value="'+index+'" '+(type==='radio'?'required':'')+'>'+value+'</label>').join('');
 }
-function save(){
- try {localStorage.setItem(prefix+identity.key,JSON.stringify(record));return true;}
- catch {document.querySelector('#feedback').textContent='目前無法儲存。請確認瀏覽器允許網站儲存後，再試一次。';return false;}
+async function save(payload,form){
+ const controls = [...form.querySelectorAll('button, input, textarea')];
+ const feedback = form.querySelector('#feedback');
+ controls.forEach(control=>control.disabled=true);
+ try {
+  if(endpoint){
+   feedback.textContent='正在儲存…';
+   const response=await fetch(endpoint,{method:'POST',body:JSON.stringify({...payload,classroomCode,identity}),signal:AbortSignal.timeout(20000)});
+   const result=await response.json();
+   if(!response.ok || !result.ok){
+    feedback.textContent=result.message || '試算表未確認收到，請重新送出。';
+    return false;
+   }
+  }
+  localStorage.setItem(prefix+identity.key,JSON.stringify(record));
+  return true;
+ } catch {
+  feedback.textContent='目前無法確認儲存。請檢查網路與瀏覽器的儲存設定，再試一次。';
+  return false;
+ } finally {
+  controls.forEach(control=>control.disabled=false);
+ }
 }
 function entry(){
- identity=null;record=null;
- draw(0,'<h2>選擇試玩身分</h2><form><label>班級<select name="class" required><option value="">請選擇班級</option>'+[1,2,3].map(i=>'<option value="'+i+'">六年 '+i+' 班（測試）</option>').join('')+'</select></label><label>座號<select name="seat" required><option value="">請選擇座號</option>'+Array.from({length:30},(_,i)=>'<option>'+String(i+1).padStart(2,'0')+'</option>').join('')+'</select></label><button>確認並開始</button><div id="feedback" role="alert"></div></form>');
- screen.querySelector('form').onsubmit=e=>{
+ identity=null;record=null;extension=null;
+ draw(0,'<h2>選擇試玩身分</h2><form><label>班級<select name="class" required><option value="">請選擇班級</option>'+[1,2,3].map(i=>'<option value="'+i+'">六年 '+i+' 班（測試）</option>').join('')+'</select></label><label>座號<select name="seat" required><option value="">請選擇座號</option>'+Array.from({length:30},(_,i)=>'<option>'+String(i+1).padStart(2,'0')+'</option>').join('')+'</select></label>'+(endpoint?'<label>課堂代碼<input class="class-code" name="code" required autocomplete="off" maxlength="32"></label>':'')+'<button>確認並開始</button><div id="feedback" role="alert"></div></form>');
+ screen.querySelector('form').onsubmit=async e=>{
   e.preventDefault();const data=new FormData(e.target);
+  classroomCode=(data.get('code') || '').trim();
   identity={class:data.get('class'),seat:data.get('seat'),key:data.get('class')+'-'+data.get('seat')};
   try {record=JSON.parse(localStorage.getItem(prefix+identity.key)) || {identity,survey:null,items:[]};}
   catch {document.querySelector('#feedback').textContent='無法讀取這個座號的進度。請檢查瀏覽器的儲存設定。';return;}
@@ -62,28 +114,36 @@ const surveyQuestions=[
 function survey(){
  draw(1,'<h2>你平常怎麼用 AI？</h2><p>六年 '+identity.class+' 班・'+identity.seat+' 號。這些題目不計分。</p><form>'+surveyQuestions.map(([question,values],i)=>'<fieldset><legend>'+question+'</legend>'+options('q'+i,values,i===1?'checkbox':'radio')+'</fieldset>').join('')+'<button>儲存並進入第一關</button> <button class="secondary" type="button">更換座號</button><div id="feedback" role="alert"></div></form>');
  screen.querySelector('.secondary').onclick=entry;
- screen.querySelector('form').onsubmit=e=>{
+ screen.querySelector('form').onsubmit=async e=>{
   e.preventDefault(); const data=new FormData(e.target);
   const answers=surveyQuestions.map(([,values],i)=>data.getAll('q'+i).map(index=>values[Number(index)]));
   if(!answers[1].length || (answers[1].length>1 && data.getAll('q1').includes('5'))){document.querySelector('#feedback').textContent='請勾選做過的事，或單獨勾選「沒有用過／不確定」。';return;}
   record.survey={answers,savedAt:new Date().toISOString()};
-  if(save())next();else record.survey=null;
+  if(await save({kind:'survey',answers},e.target))next();else record.survey=null;
  };
 }
 function next(){
  if(!record.survey){survey();return;}
- const index=record.items.findIndex(item=>!item.complete);
- const position=index===-1?record.items.length:index;
- if(position===6){
-  draw(4,'<h2>兩關都完成了</h2><p>你的問卷和作答已儲存於這個瀏覽器。</p><p>收到合成照片，先停止轉傳。遇到可疑的繳費通知，先不點、不付款，再用原本的聯絡方式確認。</p><button>返回入口</button>');
-  screen.querySelector('button').onclick=entry;return;
+ const base=extension===null?0:15+extension*3;
+ const count=extension===null?15:3;
+ let position=base;
+ while(position<base+count && record.items[position]?.complete)position++;
+ if(position===base+count){
+  draw(7,'<h2>'+ (extension===null?'主線任務完成':'延伸任務完成') +'</h2><p>你的作答已儲存'+(endpoint?'到老師的試算表':'於這個瀏覽器')+'。</p><p>收到合成照片，先停止轉傳。遇到可疑的繳費通知，先不點、不付款，再用原本的聯絡方式確認。</p><p><button data-extension="0">延伸：一起做加油標語</button> <button data-extension="1" '+(record.items[17]?.complete?'':'disabled')+'>延伸：用 AI 幫自己學習'+(record.items[17]?.complete?'':'（待解鎖）')+'</button></p><button class="secondary">返回入口</button>');
+  screen.querySelectorAll('[data-extension]').forEach(button=>{
+   const choice=Number(button.dataset.extension);
+   if(record.items[17+choice*3]?.complete)button.textContent+='（已完成）';
+   button.onclick=()=>{extension=choice;next();};
+  });
+  screen.querySelector('.secondary').onclick=entry;return;
  }
  const stage=Math.floor(position/3);
- const task=stages[stage].items[position%3];
+ const current=extension===null?stages[stage]:extensions[extension];
+ const task=current.items[position%3];
  const state=record.items[position] || {attempts:[],complete:false};
  const closed=Array.isArray(task.options);
  const frame=task.motion?'<div class="hint"><strong>防詐教學演練｜模擬影片字幕</strong><p>「運動會費用請在今天放學前確認。」</p></div>':'';
- draw(stage+2,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(position%3+1)+'／3</p><h2>'+stages[stage].title+'</h2><div class="scene">'+task.scene+'</div>'+frame+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>');
+ draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(position%3+1)+'／3</p><h2>'+current.title+'</h2><div class="scene">'+task.scene+'</div>'+frame+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>');
  screen.querySelector('.secondary').onclick=entry;
  const feedback=document.querySelector('#feedback');
  function hint(){
@@ -91,16 +151,18 @@ function next(){
   feedback.textContent=task.hints[Math.min(state.attempts.length-1,task.hints.length-1)];
  }
  if(state.attempts.length)hint();
- screen.querySelector('form').onsubmit=e=>{
+ screen.querySelector('form').onsubmit=async e=>{
   e.preventDefault(); const answer=new FormData(e.target).get('answer').trim();
   if(!answer){feedback.textContent='請寫下你的想法，再送出。';return;}
   const attempt={answer:closed?task.options[Number(answer)]:answer,savedAt:new Date().toISOString()};
   const complete=!closed||Number(answer)===task.answer;
   const updated={attempts:[...state.attempts,attempt],complete};
   record.items[position]=updated;
-  if(!save()){record.items[position]=state;return;}
+  const hints=task.hints ? updated.attempts.slice(0,complete?-1:undefined).map((_,i)=>task.hints[Math.min(i,task.hints.length-1)]) : [];
+  if(!await save({kind:'task',position,title:current.title,prompt:task.prompt,attempts:updated.attempts.map(item=>item.answer),hints,complete},e.target)){record.items[position]=state;return;}
   state.attempts=updated.attempts;
   if(!complete){hint();return;}
+  if(extension!==null && position===base+2)extension=null;
   next();
  };
 }
