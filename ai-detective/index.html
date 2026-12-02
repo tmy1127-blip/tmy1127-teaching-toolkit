@@ -41,8 +41,8 @@ const stages = [
   {scene:'現在換你擬指令。想想對象、要提醒的事，以及哪些資料還不知道。',prompt:'在下面打字：你要請 AI 怎麼重做海報？',placeholder:'請幫我……'}
  ]},
  {title:'查證班群急訊',items:[
-  {scene:'班群｜「接力賽提早半小時！」有人附了截圖，但看不到發布單位。',prompt:'你現在會怎麼處理快報？',options:['立刻發布「接力提早半小時」','暫緩發布，先確認來源','請 AI 猜哪個時間對'],consequences:['同學看到快報開始更改集合計畫，卻沒有人能說出消息來源。','快報先保留，現在可以回頭找校方公布的賽程。','AI 也沒有取得最新校方公告，猜測無法確認時間。']},
-  {scene:'學校網站公告｜11 月 19 日 15:30。接力預定 10:30。今天是 11 月 20 日，還沒找到今天的更新。',prompt:'看完有日期的公告，你現在打算怎麼處理？寫下決定、理由和下一步。',placeholder:'我現在會……。我看見的證據是……，接下來我會……'}
+  {scene:'你準備把海報傳到班級群組。這時同學傳來「接力賽提早半小時」，但截圖沒有發布者和日期。',prompt:'你要把「接力賽提早半小時」加進海報嗎？',options:['立刻加進海報，再傳到班級群組','先不加，查清楚消息再決定','請 AI 猜時間，再加進海報'],consequences:['同學看見海報上的新時間，開始改變集合計畫，但這則消息還沒有查證。','海報暫時不加這項消息。你接著找到學校公布的賽程。','AI 沒有看到最新公告，猜測無法確認比賽時間。']},
+  {scene:'學校網站公告｜11 月 19 日 15:30。接力預定 10:30。今天是 11 月 20 日，還沒找到今天的更新。',prompt:'看完公告，你會把「接力賽提早半小時」加進海報嗎？寫下理由，並說明接下來會問誰。',placeholder:'我會／不會加進海報，因為……。我會再問……'}
  ]},
  {title:'我的照片怎麼變成梗圖？', items:[
   {scene:'班級群組｜有人把同學的臉合成到一張搞笑圖片上，還留言：「超好笑，快傳給隔壁班！」', prompt:'你收到這張圖後，會先怎麼做？', options:['先傳給朋友看','先不轉傳，弄清楚照片是怎麼來的','只傳給熟的同學'], consequences:['圖片到了另一個群組。原本只看見照片的人，又多了一群。','圖片沒有被你繼續傳出。此時照片裡的同學傳來一則私訊。','熟朋友也可能繼續轉傳，照片裡的人很難阻止擴散。']},
@@ -71,7 +71,7 @@ const extensions = [
 const settings = [
  {place:'快報編輯室', intro:'運動會快報缺了一句加油詞。你和搭檔打開平板，一邊找接力影片當靈感，一邊請 AI 想一句標語。看看平板上的兩個畫面，各幫了什麼忙。'},
  {place:'公告編輯桌', intro:'運動會快到了。老師留了兩個提醒。你要把它們做成一張貼在教室門口的海報。AI 做了第一版，印出來前請你先檢查。'},
- {place:'班級群組', intro:'快報準備刊出時，班級群組突然傳來「接力提早」的消息。請先決定快報要怎麼處理，再找校方的公告，看看你會不會改變原本的決定。'},
+ {place:'班級群組', intro:'你剛做好的運動會海報準備傳到班級群組。此時同學傳來一則新消息：接力賽提早半小時。你要不要把它加進海報？先做決定，再看看學校的公告。'},
  {place:'群組與私訊', intro:'你在班群看到了開場那張照片的另一個版本。一位同學的臉被放進一張搞笑圖片，有人在起鬨轉傳。先想想你會怎麼做，稍後會收到照片裡那位同學的私訊。'},
  {place:'家長群組', intro:'家長把一段繳費通知拿給你看。影片裡的人看起來很像導師，卻從陌生帳號傳來。先看演練，再決定你要怎麼查證。'},
  {place:'海報工作桌', intro:'快報編輯完成了，下一步是做班級加油海報。你已經想到一句話，可以比較 AI 的建議，再決定要保留或修改哪些字。'},
@@ -294,7 +294,7 @@ function next(){
  const afterPoster = stages[0].items.length + stages[1].items.length;
  if(extension===null && position===afterPoster && !record.posterReviewed && !record.items[position]){showPosterReview();return;}
  if(position===base+count){
-  draw(7,'<h2>'+ (extension===null?'主線任務完成':'延伸任務完成') +'</h2><p>你的作答已儲存'+(endpoint?'到老師的試算表':'於這個瀏覽器')+'。</p><section class="scene"><h3>全班回顧｜5 分鐘</h3><p><strong>理由 A</strong>　兩則訊息都寫接力提早，我原本以為可以轉傳。</p><p><strong>理由 B</strong>　兩則可能來自同一張截圖。校方公告是昨天的，我想先問老師今天有沒有更新。</p><p>哪一條線索會讓你改變決定？如果同學的照片正在被轉傳，或家人收到催繳影片，你會找誰幫忙？</p></section><p><button data-extension="0">延伸：一起做加油標語</button> <button data-extension="1" '+(record.items[17]?.complete?'':'disabled')+'>延伸：用 AI 幫自己學習'+(record.items[17]?.complete?'':'（待解鎖）')+'</button></p><button class="secondary">返回入口</button>');
+  draw(7,'<h2>'+ (extension===null?'主線任務完成':'延伸任務完成') +'</h2><p>你的作答已儲存'+(endpoint?'到老師的試算表':'於這個瀏覽器')+'。</p><section class="scene"><h3>全班回顧｜5 分鐘</h3><p><strong>理由 A</strong>　看到班群說接力提早，我原本想把消息加進海報。</p><p><strong>理由 B</strong>　班群截圖沒有日期，校方公告又是昨天的。我想先問老師今天有沒有更新，再決定是否加進海報。</p><p>哪一條線索會讓你改變決定？如果同學的照片正在被轉傳，或家人收到催繳影片，你會找誰幫忙？</p></section><p><button data-extension="0">延伸：一起做加油標語</button> <button data-extension="1" '+(record.items[17]?.complete?'':'disabled')+'>延伸：用 AI 幫自己學習'+(record.items[17]?.complete?'':'（待解鎖）')+'</button></p><button class="secondary">返回入口</button>');
   screen.querySelectorAll('[data-extension]').forEach(button=>{
    const choice=Number(button.dataset.extension);
    if(record.items[17+choice*3]?.complete)button.textContent+='（已完成）';
