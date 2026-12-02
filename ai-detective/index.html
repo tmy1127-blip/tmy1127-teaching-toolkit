@@ -229,7 +229,7 @@ function survey(){
  };
 }
 function showPosterReview(readOnly=false){
- draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。對照兩張海報，看看哪一行應該刪除。</p><div class="story-board poster-review">'+note('<span class="verdict incorrect">錯誤版</span>','<p>AI 加上了老師沒有公布的集合時間。</p>'+poster(true),'device')+note('<span class="verdict correct">正確版</span>','<p>只保留老師確認的兩項提醒。</p>'+poster(false),'device')+'</div><p class="muted">正確版是預先設計的參考海報。</p><button id="advance-poster"> '+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
+ draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><p class="resource"><span class="verdict incorrect">錯誤</span> <del>早上七點在操場集合</del>。老師還沒公布集合時間。</p><div class="story-board poster-review">'+note('<span class="verdict correct">正確版</span>',poster(false),'device')+'</div><p class="muted">這張是參考海報。</p><button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
  document.querySelector('#advance-poster').onclick=()=>{
   if(readOnly){resume();return;}
   record.posterReviewed=true;
@@ -258,7 +258,7 @@ function showReview(){
  if(stage>0 && stageCompleted(stage-1))add('回上一關',()=>openReview(stage-1));
  if(index>0)add('回上一題',()=>openReview(stage,index-1));
  if(record.items[stageOffset(stage)+index+1]?.complete && index+1<current.items.length)add('看下一題',()=>openReview(stage,index+1));
- if(stage===1 && stageCompleted(1))add('看海報正確版和錯誤版',()=>showPosterReview(true));
+ if(stage===1 && stageCompleted(1))add('看海報修正結果',()=>showPosterReview(true));
  add('回到目前進度',resume,false);
 }
 function next(){
