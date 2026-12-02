@@ -18,6 +18,7 @@
 </main>
 <footer>教材引用｜115年中小學ai之學習應用手冊-國小生聰明用1150920（第壹至陸章）<br>小壁虎老師設計</footer>
 <script src="classroom.js"></script>
+<script src="html2canvas.min.js"></script>
 <script>
 const screen = document.querySelector('#screen');
 const steps = document.querySelector('#steps');
@@ -230,7 +231,25 @@ function survey(){
  };
 }
 function showPosterReview(readOnly=false){
- draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><p class="resource"><span class="verdict incorrect">錯誤</span> <del>早上七點在操場集合</del>。老師還沒公布集合時間。</p><div class="story-board poster-review">'+note('<span class="verdict correct">你的海報</span>',poster(false,record.posterValues),'device')+'</div><p class="muted">這張海報依你填寫的內容排版。請檢查是否符合老師的便條。</p><button type="button" id="edit-poster" class="secondary">修改海報內容</button> <button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
+ draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><p class="resource"><span class="verdict incorrect">錯誤</span> <del>早上七點在操場集合</del>。老師還沒公布集合時間。</p><div class="story-board poster-review">'+note('<span class="verdict correct">你的海報</span>',poster(false,record.posterValues),'device')+'</div><p class="muted">這張海報依你填寫的內容排版。請檢查是否符合老師的便條。</p><button type="button" id="save-poster" class="secondary">截圖存檔</button> <button type="button" id="edit-poster" class="secondary">修改海報內容</button> <button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
+ document.querySelector('#save-poster').onclick=async()=>{
+  const button=document.querySelector('#save-poster');
+  const message=document.querySelector('#review-error');
+  button.disabled=true;message.textContent='正在製作圖片…';
+  try {
+   await document.fonts.ready;
+   const canvas=await html2canvas(document.querySelector('.poster-review .sports-poster'),{scale:2,backgroundColor:'#f9eacb'});
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+   if(!blob)throw new Error('無法產生圖片');
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement('a');
+   link.href=url;link.download='六年'+identity.class+'班-'+identity.seat+'號-運動會海報.png';
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   message.textContent='圖片已開始下載，請到裝置的下載資料夾查看。';
+  } catch(error){message.textContent='圖片無法存檔，請確認瀏覽器允許下載後再試一次。';}
+  finally{button.disabled=false;}
+ };
  document.querySelector('#edit-poster').onclick=()=>{ record.items[stageOffset(1)+1].complete=false;record.posterReviewed=false;review=null;next(); };
  document.querySelector('#advance-poster').onclick=()=>{
   if(readOnly){resume();return;}
