@@ -231,7 +231,7 @@ function survey(){
  };
 }
 function showPosterReview(readOnly=false){
- draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><p class="resource"><span class="verdict incorrect">錯誤</span> <del>早上七點在操場集合</del>。老師還沒公布集合時間。</p><div class="story-board poster-review">'+note('<span class="verdict correct">你的海報</span>',poster(false,record.posterValues),'device')+'</div><p class="muted">這張海報依你填寫的內容排版。請檢查是否符合老師的便條。</p><button type="button" id="save-poster" class="secondary">截圖存檔</button> <button type="button" id="edit-poster" class="secondary">修改海報內容</button> <button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
+ draw(3,'<h2>跟 AI 把需求說清楚</h2><p class="story-intro">海報指令已儲存。</p><div class="story-board poster-review">'+note('<span class="verdict correct">你的海報</span>',poster(false,record.posterValues),'device')+'</div><p class="muted">這張海報依你填寫的內容排版。請檢查是否符合老師的便條。</p><button type="button" id="save-poster" class="secondary">截圖存檔</button> <button type="button" id="edit-poster" class="secondary">修改海報內容</button> <button id="advance-poster">'+(readOnly?'回到目前進度':'進入下一關：查證班群')+'</button><p id="review-error" role="alert"></p>');
  document.querySelector('#save-poster').onclick=async()=>{
   const button=document.querySelector('#save-poster');
   const message=document.querySelector('#review-error');
