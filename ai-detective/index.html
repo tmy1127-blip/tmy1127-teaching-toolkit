@@ -165,7 +165,7 @@ function next(){
  const previous=current.items[index-1];
  const firstDecision=previous?.consequences && record.items[position-1]?.attempts[0].choice;
  const response=Number.isInteger(firstDecision)?'<div class="hint"><strong>剛才的決定</strong><p>'+previous.consequences[firstDecision]+'</p></div>':'';
- const material=stage===1 && index===0?'<p class="resource"><strong>快報已取得的素材</strong>　接力加油詞</p>':'';
+ const material=stage===1 && index===0?'<div class="resource"><strong>快報已取得的素材</strong>　接力加油詞<br><strong>推薦</strong>　從已經有的內容中挑一些給你看，例如首頁挑出接力影片。<br><strong>生成</strong>　依照你的要求做出新內容，例如 AI 寫出一句加油詞。</div>':'';
  draw(extension===null?stage+2:7,'<p class="muted">六年 '+identity.class+' 班・'+identity.seat+' 號 · 任務 '+(index+1)+'／'+current.items.length+'</p><h2>'+current.title+'</h2>'+material+response+(task.visual?task.scene:'<div class="scene">'+task.scene+'</div>')+frame+'<form><fieldset><legend>'+task.prompt+'</legend>'+(closed?options('answer',task.options):'<textarea aria-label="'+task.prompt+'" name="answer" maxlength="300" required placeholder="'+task.placeholder+'"></textarea>')+'</fieldset><div id="feedback" role="status"></div><button>'+(closed?'送出決定':'儲存我的理由')+'</button> <button class="secondary" type="button">返回入口</button></form>');
  screen.querySelector('.secondary').onclick=entry;
  screen.querySelectorAll('.relay-preview').forEach(drawRelayPhoto);
